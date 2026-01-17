@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EdutopiaX{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menu-toggle" style="position: absolute; top: 1rem; left: 1rem; z-index: 60;">
+        ☰
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="/" class="brand-logo">EdutopiaX</a>
+        </div>
+        <nav class="sidebar-nav">
+            <!-- Computer Science -->
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-toggle="submenu">
+                    <span>Computer Science (CSE)</span>
+                    <span class="chevron">›</span>
+                </a>
+                <div class="submenu">
+                    <!-- Semesters -->
+                    <div class="nav-item">
+                        <a href="#" class="nav-link" data-toggle="submenu">
+                            <span>Semester 1</span>
+                            <span class="chevron">›</span>
+                        </a>
+                        <div class="submenu">
+                            <a href="#" class="nav-link">Maths</a>
+                            <a href="#" class="nav-link">Physics</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ECE -->
+            <div class="nav-item">
+                <a href="#" class="nav-link" data-toggle="submenu">
+                    <span>Electronics (ECE)</span>
+                    <span class="chevron">›</span>
+                </a>
+                <div class="submenu">
+                    <a href="#" class="nav-link">Semester 1</a>
+                </div>
+            </div>
+
+            <!-- More Depts -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <span>Mechanical (ME)</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <span>Civil (CV)</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="nav-left"></div> <!-- Spacer -->
+            <div class="nav-right">
+                <a href="/" class="nav-btn">Home</a>
+                {% if user.is_authenticated %}
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-btn"
+                        style="background:none; border:none; cursor:pointer;">Logout</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="nav-btn">Login</a>
+                <a href="{% url 'signup' %}" class="nav-btn btn-primary">Sign Up</a>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="content-area">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - EdutopiaX{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Engineering Mathematics - I</h1>
+    <div class="breadcrumb">CSE > Semester 1 > Mathematics</div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+    <button class="tab-btn active" data-tab="tab-notes">Notes</button>
+    <button class="tab-btn" data-tab="tab-videos">Videos</button>
+    <button class="tab-btn" data-tab="tab-assign">Assignments</button>
+    <button class="tab-btn" data-tab="tab-qb">Question Bank</button>
+    <button class="tab-btn" data-tab="tab-syllabus">Syllabus</button>
+</div>
+
+<!-- Tab Contents -->
+<div id="tab-notes" class="tab-content active">
+    <div class="card-grid">
+        <div class="card">
+            <h3 class="card-title">Module 1: Calculus</h3>
+            <p class="card-text">Introduction to limits, derivatives, and integrals.</p>
+            <a href="#" class="card-link">View PDF →</a>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Module 2: Differential Equations</h3>
+            <p class="card-text">First order and higher order differential equations.</p>
+            <a href="#" class="card-link">View PDF →</a>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Module 3: Linear Algebra</h3>
+            <p class="card-text">Matrices, determinants, and vector spaces.</p>
+            <a href="#" class="card-link">View PDF →</a>
+        </div>
+    </div>
+</div>
+
+<div id="tab-videos" class="tab-content">
+    <div class="card-grid">
+        <div class="card">
+            <h3 class="card-title">Lecture 1: Limits</h3>
+            <p class="card-text">Video duration: 45 mins</p>
+            <a href="#" class="card-link">Watch Video →</a>
+        </div>
+    </div>
+</div>
+
+<div id="tab-assign" class="tab-content">
+    <p>Assignments content goes here.</p>
+</div>
+
+<div id="tab-qb" class="tab-content">
+    <p>Question Bank content goes here.</p>
+</div>
+
+<div id="tab-syllabus" class="tab-content">
+    <p>Syllabus content goes here.</p>
+</div>
+
+{% endblock %}
