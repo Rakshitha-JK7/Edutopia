@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to EdutopiaX{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">Your Gateway to <br><span style="color: var(--primary-color);">Excellence.</span></h1>
+    <p class="hero-subtitle">Access premium notes, question banks, and academic resources tailored for your engineering
+        journey. Join thousands of students today.</p>
+    <div class="hero-cta">
+        <a href="{% url 'signup' %}" class="btn-primary btn-large">Join Now</a>
+        <a href="{% url 'login' %}" class="nav-btn btn-large btn-outline">Sign In</a>
+    </div>
+</div>
+
+<section class="features-section">
+    <h2 class="section-title">Why choose EdutopiaX?</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3 class="card-title">Comprehensive Notes</h3>
+            <p class="card-text">Curated materials covering the entire syllabus for all major engineering branches.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Question Banks</h3>
+            <p class="card-text">Prepare effectively with previous year papers and important question collections.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Easy Access</h3>
+            <p class="card-text">Organized by department and semester for a seamless learning experience.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

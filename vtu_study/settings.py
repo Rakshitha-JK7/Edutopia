@@ -78,12 +78,8 @@ WSGI_APPLICATION = 'vtu_study.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'study',
-        'USER': 'root',
-        'PASSWORD': '1q2w3e..;JK',
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 

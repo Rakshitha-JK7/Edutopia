@@ -10,13 +10,16 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
-<body>
+<body class="{% if not user.is_authenticated %}no-sidebar{% endif %}">
 
+    {% if user.is_authenticated %}
     <!-- Mobile Menu Toggle -->
     <button class="menu-toggle" id="menu-toggle" style="position: absolute; top: 1rem; left: 1rem; z-index: 60;">
         ☰
     </button>
+    {% endif %}
 
+    {% if user.is_authenticated %}
     <!-- Sidebar -->
     <aside class="sidebar">
         <div class="sidebar-header">
@@ -68,6 +71,7 @@
             </div>
         </nav>
     </aside>
+    {% endif %}
 
     <!-- Main Content Wrapper -->
     <div class="main-content">
