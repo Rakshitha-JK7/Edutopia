@@ -9,6 +9,13 @@ pymysql.install_as_MySQLdb()
 
 def main():
     """Run administrative tasks."""
+    # Read .env file
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except ImportError:
+        pass
+
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'vtu_study.settings')
     try:
         from django.core.management import execute_from_command_line

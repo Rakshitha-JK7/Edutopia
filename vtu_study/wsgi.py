@@ -14,6 +14,13 @@ from django.core.wsgi import get_wsgi_application
 import pymysql
 pymysql.install_as_MySQLdb()
 
+# Read .env file
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'vtu_study.settings')
 
 application = get_wsgi_application()
