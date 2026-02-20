@@ -7,4 +7,7 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('subject/', views.subject_detail, name='subject_detail'),
     path('accounts/', include('accounts.urls')),
+    path('blogs/', include('blogs.urls')),
+    path('subscriptions/', include('subscriptions.urls')),
+    path('payments/', include('payments.urls')),
 ]
