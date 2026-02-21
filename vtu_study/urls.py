@@ -10,4 +10,5 @@ urlpatterns = [
     path('blogs/', include('blogs.urls')),
     path('subscriptions/', include('subscriptions.urls')),
     path('payments/', include('payments.urls')),
+    path('courses/', include('courses.urls')),
 ]

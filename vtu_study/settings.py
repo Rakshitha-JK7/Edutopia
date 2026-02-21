@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'subscriptions',
     'blogs',
     'payments',
+    'courses',
 ]
 
 MIDDLEWARE = [

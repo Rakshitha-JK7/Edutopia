@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Options - {{ module.title }} - EdutopiaX{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Module {{ module.number }}: {{ module.title }}</h1>
+    <div class="breadcrumb">
+        <a
+            href="{% url 'courses:subject_detail' dept_slug=subject.department.slug sem=subject.semester subject_slug=subject.slug %}">
+            {{subject.name }}</a> > Module {{ module.number }}
+    </div>
+</div>
+
+<div class="options-container card-grid"
+    style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+    <!-- Q & A Box -->
+    <a href="{% url 'courses:content_view' dept_slug=subject.department.slug sem=subject.semester subject_slug=subject.slug module_number=module.number content_type='qa' %}"
+        class="card option-card">
+        <div class="option-icon">❔</div>
+        <h3 class="card-title">Q and A</h3>
+        <p class="card-text">Important questions and detailed answers for efficient exam preparation.</p>
+    </a>
+
+    <!-- Notes Box -->
+    <a href="{% url 'courses:content_view' dept_slug=subject.department.slug sem=subject.semester subject_slug=subject.slug module_number=module.number content_type='notes' %}"
+        class="card option-card">
+        <div class="option-icon">📝</div>
+        <h3 class="card-title">Notes</h3>
+        <p class="card-text">Comprehensive study notes covering all concepts in this module.</p>
+    </a>
+
+    <!-- Question Papers Box -->
+    <a href="{% url 'courses:content_view' dept_slug=subject.department.slug sem=subject.semester subject_slug=subject.slug module_number=module.number content_type='qp' %}"
+        class="card option-card">
+        <div class="option-icon">📄</div>
+        <h3 class="card-title">Question Papers</h3>
+        <p class="card-text">Previous year question papers to help you understand exam patterns.</p>
+    </a>
+</div>
+
+<style>
+    .options-container {
+        padding: 1rem 0;
+    }
+
+    .option-card {
+        text-decoration: none;
+        text-align: center;
+        padding: 3.5rem 1.5rem !important;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        background-color: #aecde3;
+    }
+
+    .option-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #020c2b, #799fcb);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: transform 0.3s ease;
+    }
+
+    .option-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .option-card:hover .option-icon {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    .option-card .card-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #fff;
+    }
+
+    .option-card .card-text {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}

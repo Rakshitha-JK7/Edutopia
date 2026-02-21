@@ -21,17 +21,20 @@
         <div class="card">
             <h3 class="card-title">Module 1: Calculus</h3>
             <p class="card-text">Introduction to limits, derivatives, and integrals.</p>
-            <a href="#" class="card-link">View →</a>
+            <a href="{% url 'courses:module_options' dept_slug='cse' sem=1 subject_slug='maths-1' module_number=1 %}"
+                class="card-link">View →</a>
         </div>
         <div class="card">
             <h3 class="card-title">Module 2: Differential Equations</h3>
             <p class="card-text">First order and higher order differential equations.</p>
-            <a href="#" class="card-link">View →</a>
+            <a href="{% url 'courses:module_options' dept_slug='cse' sem=1 subject_slug='maths-1' module_number=2 %}"
+                class="card-link">View →</a>
         </div>
         <div class="card">
             <h3 class="card-title">Module 3: Linear Algebra</h3>
             <p class="card-text">Matrices, determinants, and vector spaces.</p>
-            <a href="#" class="card-link">View →</a>
+            <a href="{% url 'courses:module_options' dept_slug='cse' sem=1 subject_slug='maths-1' module_number=3 %}"
+                class="card-link">View →</a>
         </div>
     </div>
 </div>

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ subject.name }} - EdutopiaX{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">{{ subject.name }}</h1>
+    <div class="breadcrumb">
+        {{ subject.department.name }} > Semester {{ subject.semester }} > {{ subject.name }}
+    </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+    <button class="tab-btn active" data-tab="tab-modules">Modules</button>
+</div>
+
+<!-- Tab Contents -->
+<div id="tab-modules" class="tab-content active">
+    <div class="card-grid">
+        {% for module in modules %}
+        <div class="card module-card">
+            <h3 class="card-title">Module {{ module.number }}: {{ module.title }}</h3>
+            <p class="card-text">{{ module.description|default:"Detailed information about this module." }}</p>
+            <a href="{% url 'courses:module_options' dept_slug=subject.department.slug sem=subject.semester subject_slug=subject.slug module_number=module.number %}"
+                class="card-link">View Options →</a>
+        </div>
+        {% empty %}
+        <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+            <p class="card-text">No modules available for this subject yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
