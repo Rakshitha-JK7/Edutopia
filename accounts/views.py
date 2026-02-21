@@ -8,6 +8,7 @@ from django.urls import reverse
 from .tokens import email_verification_token
 from django.contrib.auth import get_user_model
 from django.http import HttpResponse
+from .models import Partner, Customer
 
 from .forms import CustomUserCreationForm, EmailAuthenticationForm
 
@@ -30,17 +31,33 @@ def send_verification_email(request, user):
     )
 
 def signup_view(request):
+    ref_code = request.GET.get('ref', '')
     if request.method == 'POST':
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
-            user.is_active = False # Deactivate account until verified
+            user.is_active = True # Active by default for now
             user.save()
+            
+            # Referral logic
+            referral_code = form.cleaned_data.get('referral_code')
+            partner = None
+            if referral_code:
+                try:
+                    partner = Partner.objects.get(referral_code=referral_code)
+                except Partner.DoesNotExist:
+                    pass
+            
+            Customer.objects.create(
+                user=user,
+                referred_by=referral_code,
+                partner=partner
+            )
+            
             send_verification_email(request, user)
             return HttpResponse('Please confirm your email address to complete the registration. Check your inbox.')
-            # Alternatively render a template: return render(request, 'accounts/verification_sent.html')
     else:
-        form = CustomUserCreationForm()
+        form = CustomUserCreationForm(initial={'referral_code': ref_code})
     return render(request, 'accounts/signup.html', {'form': form})
 
 def verify_email(request, uidb64, token):

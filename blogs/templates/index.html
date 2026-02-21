@@ -313,6 +313,11 @@
         <a href="/" class="logo">EdutopiaX</a>
         <div class="nav-links">
             <a href="/" class="nav-link">Home</a>
+            {% if user.is_admin %}
+            <a href="{% url 'crm_admin_dashboard' %}" class="nav-link">CRM Dashboard</a>
+            {% elif user.is_partner %}
+            <a href="{% url 'crm_partner_dashboard' %}" class="nav-link">CRM Dashboard</a>
+            {% endif %}
             {% if user.is_authenticated %}
             <form action="{% url 'logout' %}" method="post" style="display:inline;">
                 {% csrf_token %}
